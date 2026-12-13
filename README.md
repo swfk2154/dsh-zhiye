@@ -33,17 +33,19 @@ DSH 的本地记忆插件：把值得长期保留的事实、偏好、约定记�
 
 ### dsh-Go 手机 App
 
-入口是插件页签「**知页记忆**」。
+入口是「插件」页签下的「**知页记忆**」。
 
 <p>
-  <img src="docs/screenshots/mobile-plugin-menu-zh.jpg" width="31%" alt="手机插件入口">
-  <img src="docs/screenshots/mobile-panel-zh.jpg" width="31%" alt="手机记忆面板">
-  <img src="docs/screenshots/mobile-semantic-model-zh.jpg" width="31%" alt="手机语义模型">
+  <img src="docs/screenshots/mobile-plugin-menu-zh.jpg" width="24%" alt="插件入口：库名与条目数">
+  <img src="docs/screenshots/mobile-panel-zh.jpg" width="24%" alt="记忆面板：六格入口与轨道统计">
+  <img src="docs/screenshots/mobile-doctor-zh.jpg" width="24%" alt="体检：10 项只读检查">
+  <img src="docs/screenshots/mobile-semantic-model-zh.jpg" width="24%" alt="语义模型：ONNX 与 Ollama 切换">
 </p>
 
-1. **插件入口**——「插件」页签下那一排胶囊里的「知页记忆」，标题旁是当前库名与条目数。
-2. **记忆面板**——上半部分六格入口：记忆、对话日志、关联图、整理、体检、同步；下半部分是轨道统计、检索与「自动采集与自动召回」。
-3. **语义模型**——可选把语义检索后端在本机 ONNX 与 Ollama 之间切换；切换前先验证模型，验证不通过就保留原设置。
+1. **插件入口**——胶囊「知页记忆」打开后先看到库名与条目数（`DSH-Go · 417 条`），下面是新建、搜索、设置、刷新、对话日志、体检、整理七个动作，再往下是按轨道筛选。
+2. **记忆面板**——顶部六格入口：记忆、对话日志、关联图、整理、体检、同步；接着是轨道统计、检索、「自动采集与自动召回」与「Markdown 导入与导出」。
+3. **体检**——只读检查，不改动任何数据。上图是 10 项检查全绿的形态：记忆总数、待确认、已确认、已归档、过期未处理、置顶、事实键、同 key 多值、疑似重复、长期未更新、日志体积、日志会话、日志消息、锁状态、关闭的自动项、版本号，每项都给具体数字。
+4. **语义模型**——把语义检索后端在本机 ONNX 与 Ollama 之间切换；切换前先验证模型，验证不通过就保留原设置。
 
 > 手机面板显示的库路径与条目数来自手机本机引擎，和电脑上的库是两份独立数据，不会自动同步。
 

@@ -33,17 +33,19 @@ The panel reads top to bottom:
 
 ### dsh-Go phone app
 
-The entry point is the "**知页记忆**" plugin tab.
+The entry point is the "**知页记忆**" capsule on the plugin tab.
 
 <p>
-  <img src="docs/screenshots/mobile-plugin-menu-en.jpg" width="31%" alt="Phone plugin entry (English UI not captured; Chinese labels shown)">
-  <img src="docs/screenshots/mobile-panel-en.jpg" width="31%" alt="Phone memory panel">
-  <img src="docs/screenshots/mobile-semantic-model-en.jpg" width="31%" alt="Phone semantic model">
+  <img src="docs/screenshots/mobile-plugin-menu-en.jpg" width="24%" alt="Plugin entry: library name and entry count (UI labels are Chinese)">
+  <img src="docs/screenshots/mobile-panel-en.jpg" width="24%" alt="Memory panel: six entries and track counters">
+  <img src="docs/screenshots/mobile-doctor-en.jpg" width="24%" alt="Doctor: ten read-only checks">
+  <img src="docs/screenshots/mobile-semantic-model-en.jpg" width="24%" alt="Semantic model: ONNX and Ollama switch">
 </p>
 
-1. **Plugin entry** — "知页记忆" among the capsules on the plugin tab, with the library name and entry count beside the title.
-2. **Memory panel** — six entries on top (memories, journal, graph, consolidation, doctor, sync); track counters, search and the capture / auto-recall switch below.
-3. **Semantic model** — optionally switch the semantic backend between local ONNX and Ollama; the model is verified before switching, and a failed check keeps the previous setting.
+1. **Plugin entry** — the capsule opens with the library name and entry count (`DSH-Go · 417`), followed by the create, search, settings, refresh, journal, doctor and consolidate actions, then a track filter.
+2. **Memory panel** — six entries on top (memories, journal, graph, consolidation, doctor, sync), then track counters, search, the capture / auto-recall switch and Markdown import/export.
+3. **Doctor** — read-only checks that change nothing. The shot shows all ten green: total memories, pending, confirmed, archived, expired and unhandled, pinned, fact keys, keys with multiple values, suspected duplicates, long untouched, journal size, journal sessions, journal messages, lock state, disabled automations, and version — each with a concrete number.
+4. **Semantic model** — switch the semantic backend between local ONNX and Ollama; the model is verified before switching, and a failed check keeps the previous setting.
 
 > The library path and entry count shown on the phone come from the phone's own engine. It is a separate library from the desktop one; nothing syncs automatically.
 
