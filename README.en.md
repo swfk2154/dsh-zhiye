@@ -6,7 +6,7 @@ A local memory plugin for DSH. It keeps facts, preferences and agreements worth 
 
 Current version: **2.0.0-rc.2 (pre-release, not packaged yet)**. Built for a trusted personal host: data is stored in plaintext on that host; there is no multi-user isolation and no encryption; nothing goes over the network except sync you start explicitly.
 
-> **Status**: pre-release, mainly for personal use. Tests run against temporary libraries under `os.tmpdir()` and a simulated host; acceptance on a real browser and phone App, and on DSH 0.3 hardware, is still open (see Known limitations).
+> **Status**: pre-release, mainly for personal use. The Web panel and the dsh-Go phone panel have both run in real environments (see the screenshots below); DSH 0.3 hardware and long-running concurrency are still unverified (see Known limitations).
 
 Zhiye's prompt-injection stance: **by default the always-present context carries only a gist index of memories and a one-line hint, not the full memory text**. Details are fetched only when a cue matches or the model calls `zhiye read`. The one exception is `pinInject` (off by default): when enabled, pinned entries' full text is injected as a separate block every turn.
 
@@ -167,23 +167,25 @@ Environment variables:
 
 ## Known limitations
 
-- 2.0.0-rc.2 is a pre-release: not packaged, and **not verified on a real browser or phone App**; tests use temporary libraries and a simulated host.
-- Phone panel: no graph, no sync, and no governance / skills / todos / prompt templates; the "AI 自主入库" button does not work.
+- **Not packaged yet**: `package.json` says `2.0.0-rc.2`, and the repo ships source only, no `.tgz`. Run `npm pack` yourself if you need an archive.
+- **DSH 0.3 hardware is unverified.** 0.2.x and 0.3.x are declared; 0.2.2-rc.5 has run on a server, and the 0.3 CLI needs Node 24.22.3+. Long-running concurrency has not been stress-tested.
+- The phone panel has **no graph and no sync**, and no governance / skills / todos / prompt templates; those live on the Web side or over HTTP only. The "AI 自主入库" button does nothing on the phone — only capture and auto-recall are switchable there.
 - When the remote host has no dsh-Go bridge, the phone shows no native panel and can only "open in the Web UI"; the native panel exists only on the phone's own engine.
-- `journal`, `index`, `pinInject` and `governance` have no UI; `journal.prune()` has no HTTP or UI entry point.
+- `journal`, `index`, `pinInject` and `governance` have no UI on either end; use the HTTP `settings` action. `journal.prune()` has neither an HTTP action nor a UI.
 - Extension modules (governance, skills, todos, prompt templates) are wired into the model tool and HTTP API but have no Web / phone UI. Governance does not authenticate: the caller self-reports its identity; it provides permission decisions and a traceable ledger. It only records by default, and even with `true` it enforces only HTTP write actions — tool and phone-panel writes bypass it. The governance ledger is not backed up or synced.
 - `pinInject` is off by default; turning it on costs up to ~1600 characters of context per turn. With many pinned entries only the most recently updated ones that fit the budget are included; the rest are also removed from the gist index, so they do not appear in the prompt and need `zhiye search` / `zhiye read`.
 - Sync: manual pull / push only; the remote must be https and (behind a reverse proxy) set `ZHIYE_API_TOKEN`; the browser does not make cross-origin requests, the local server requests the remote on its behalf. There is no sync CLI, and `pull()` / `push()` in `lib/sync.js` must be called by your own script. Sync covers memory partitions and the journal only, not settings, skills, todos, prompt templates or the governance ledger. No cloud sync, no real-time multi-device sync.
 - The test script is whatever `scripts.test` in `package.json` says. On Node 20, `node --test` aborts when a listed file is missing, while Node 22 and 24 only warn — keep that in mind when adding test files.
 - The dsh-go checker's `--load` needs Node ≥ 22.15; CI runs manifest and package checks only on Node 20. GitHub-hosted runners usually lack the checker (it ships with dsh-Go), in which case CI warns and skips that step.
 - A small personal library is read as whole JSON partitions; limits such as 10000 rows per partition are hard caps, not performance promises.
+- **Weak models may echo injected gists.** `index` is on by default and injects up to 25 gists per turn (1200-character budget); flash-class models may copy those entries verbatim into the reply. This is a model instruction-following issue: prompting can lower the odds but not remove them — turn `index` off or use a stronger model. The "automation switches" check in `zhiye doctor` reports the current injected character count; check it first when debugging.
 
 ## Roadmap
 
 - Phone panel: add graph, sync, and more settings.
 - Add Web / phone UI for the extension modules, keeping governance record-only by default.
 - A sync CLI and clearer remote-deployment notes.
-- Real-hardware verification (browser, phone App), DSH 0.3 verification, long-running concurrency testing.
+- DSH 0.3 verification and long-running concurrency testing.
 
 Explicitly not planned: injecting all memories every turn; cloud sync; real-time multi-device sync.
 
