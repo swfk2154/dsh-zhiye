@@ -10,17 +10,25 @@ DSH 的本地记忆插件：把值得长期保留的事实、偏好、约定记�
 
 知页的提示注入取向是：**默认情况下每轮上下文里常驻的只有记忆摘要索引和一句话提示，不是记忆全文**；正文只在被线索唤起或模型调用 `zhiye read` 时取回。显式打开 `pinInject` 是唯一例外：置顶条目的正文会作为独立块每轮注入（默认关闭）。
 
+## 界面
+
+**Web**：设置 → 知页记忆，或会话页签「知页」。左边是库与轨道统计，右边是检索、自动开关、Markdown 导入导出与条目列表；核实状态与事实键直接显示在每条上。
+
+<img src="docs/screenshots/web-settings-memories.png" width="100%" alt="Web 设置 → 知页记忆">
+
+**dsh-Go 手机 App**：插件页签「知页记忆」，六格入口对应记忆、对话日志、关联图、整理、体检、同步；库路径与条目数按手机本机引擎显示。
+
+<p>
+  <img src="docs/screenshots/mobile-panel-menu.jpg" width="24%" alt="手机插件入口">
+  <img src="docs/screenshots/mobile-memories.jpg" width="24%" alt="手机记忆面板">
+  <img src="docs/screenshots/mobile-semantic-model.jpg" width="24%" alt="手机语义模型">
+</p>
+
+手机上还可以在本机 ONNX 与 Ollama 之间切换语义检索后端；切换前会先验证模型，验证不通过则保留原设置。
+
+> 截图来自实际运行的面板，库内为本人项目数据。换到自己的环境时条数、路径与分支标记都会不同。
+
 ## 功能
-
-- **面板截图**：会话页签「知页」一处管理记忆库、对话日志、关联图、整理、体检与同步。
-
-  | 记忆库 | 对话日志 |
-  |---|---|
-  | ![记忆库](docs/screenshots/panel-memories.png) | ![对话日志](docs/screenshots/panel-journal.png) |
-  | **体检** | **整理** |
-  | ![体检](docs/screenshots/panel-doctor.png) | ![整理](docs/screenshots/panel-consolidate.png) |
-
-  > 截图将在 Web 面板做一次真机验收后补入 `docs/screenshots/`；此处保留占位，避免用示意图冒充实机效果。
 
 - **记忆库**：五条轨道（项目／每日／会话／全局／用户）、事实键（同范围同键只允许一个已确认值，冲突要人核对后替换）、标签、有效期、Git 分支限定、置顶、最近 12 个变更前版本、核实状态（`verified`／`basis`／`checked`，只能由人标记）。
 - **线索召回**：平时提示里只有每条记忆的一行摘要（常驻索引，最多 25 行／1200 字符）；本轮消息里出现线索（端口、显卡、某个约定）时才把相关摘要或正文带进来，并说明为什么命中；被唤起的记忆记 `hits`／`lastSeen`，越用越容易再被想起。没有线索就不召回，也不猜。默认不注入全文；只有显式打开 `pinInject` 时，置顶条目的正文才会每轮注入（见「配置项」）。
@@ -194,17 +202,25 @@ Current version: **2.0.0-rc.2 (pre-release, not packaged yet)**. Built for a tru
 
 Zhiye's prompt-injection stance: **by default the always-present context carries only a gist index of memories and a one-line hint, not the full memory text**. Details are fetched only when a cue matches or the model calls `zhiye read`. The one exception is `pinInject` (off by default): when enabled, pinned entries' full text is injected as a separate block every turn.
 
+## Screenshots
+
+**Web**: Settings → 知页记忆, or the "知页" conversation tab. Library and track counters on the left; search, automation switches, Markdown import/export and the entry list on the right, with verification status and fact keys shown per entry.
+
+<img src="docs/screenshots/web-settings-memories.png" width="100%" alt="Web settings → 知页记忆">
+
+**dsh-Go phone app**: the "知页记忆" plugin tab. Six entries map to memories, journal, graph, consolidation, doctor and sync; the library path and entry count come from the phone's own engine.
+
+<p>
+  <img src="docs/screenshots/mobile-panel-menu.jpg" width="24%" alt="Phone plugin entry">
+  <img src="docs/screenshots/mobile-memories.jpg" width="24%" alt="Phone memory panel">
+  <img src="docs/screenshots/mobile-semantic-model.jpg" width="24%" alt="Phone semantic model">
+</p>
+
+On the phone you can switch the semantic backend between local ONNX and Ollama; the model is verified before switching, and a failed check keeps the previous setting.
+
+> Screenshots come from a running panel holding the author's own project data. Counts, paths and branch markers differ in your environment.
+
 ## Features
-
-- **Panel screenshots**: one "知页" conversation tab manages the memory store, journal, graph, consolidation, doctor and sync.
-
-  | Memories | Journal |
-  |---|---|
-  | ![Memories](docs/screenshots/panel-memories.png) | ![Journal](docs/screenshots/panel-journal.png) |
-  | **Doctor** | **Consolidation** |
-  | ![Doctor](docs/screenshots/panel-doctor.png) | ![Consolidation](docs/screenshots/panel-consolidate.png) |
-
-  > Screenshots land in `docs/screenshots/` after one acceptance run on the real Web panel; the slots are reserved now so no mock-up is passed off as the real UI.
 
 - **Memory store**: five tracks (project / daily / session / global / user), fact keys (one confirmed value per key per scope; conflicts need a human decision before the old value is replaced), tags, expiry, Git-branch scoping, pinning, the last 12 pre-change versions, and verification status (`verified` / `basis` / `checked`, which only a human can set).
 - **Cue-based recall**: the prompt normally carries one gist line per memory (the resident index, at most 25 lines / 1200 characters). Details are pulled in only when the current message offers a cue (a port, a GPU, an agreement), together with the reason it matched; recalled memories record `hits` / `lastSeen` and get easier to surface over time. No cue, no recall — it does not guess. Full text is not injected by default; only `pinInject` (see Configuration) makes pinned entries' full text appear every turn.
