@@ -1,0 +1,114 @@
+{
+  "name": "dsh-zhiye",
+  "version": "2.0.0-rc.2",
+  "description": "知页 · DSH 项目记忆与事实审核",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.2.2 || >=0.3.0-rc.1 <0.4.0-0 || >=0.3.0 <0.4.0-0"
+  },
+  "files": [
+    "lib",
+    "!lib/*.bak*",
+    "!lib/**/__pycache__/**",
+    "!lib/**/*.pyc",
+    "eval",
+    "cordis.patch.yml",
+    "README.md",
+    "DESIGN.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "docs",
+    "test.js",
+    "upgrade.test.js",
+    "disk.test.js",
+    "web.test.js",
+    "phone.test.js",
+    "journal.test.js",
+    "graph.test.js",
+    "doctor.test.js",
+    "consolidate.test.js",
+    "sync.test.js",
+    "governance.test.js",
+    "growth.test.js",
+    "eval.test.js",
+    "hybrid.test.js",
+    "followup.test.js",
+    "models.test.js",
+    "providers.test.js"
+  ],
+  "scripts": {
+    "test": "node --test test.js upgrade.test.js disk.test.js web.test.js phone.test.js journal.test.js graph.test.js doctor.test.js consolidate.test.js sync.test.js governance.test.js growth.test.js eval.test.js hybrid.test.js followup.test.js models.test.js providers.test.js",
+    "eval": "node eval/run.js",
+    "models": "node lib/models.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "private": true,
+  "dshGo": {
+    "v": 1,
+    "title": "知页记忆",
+    "icon": "book",
+    "wants": [
+      "draft",
+      "message"
+    ],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "inbox",
+          "label": "知页",
+          "icon": "book"
+        }
+      ],
+      "message.actions": [
+        {
+          "id": "collect",
+          "label": "收进知页",
+          "icon": "bookmark"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "save",
+          "label": "暂存草稿",
+          "icon": "note"
+        },
+        {
+          "id": "lookup",
+          "label": "搜知页",
+          "icon": "search"
+        }
+      ],
+      "panels": [
+        {
+          "id": "library",
+          "title": "知页记忆",
+          "icon": "book",
+          "placement": [
+            "session.tab",
+            "chat.panel"
+          ]
+        }
+      ]
+    }
+  }
+}

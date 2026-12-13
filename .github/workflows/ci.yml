@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22', '24']
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 准备 Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # 知页零第三方依赖，不需要 npm ci；npm test 直接跑 package.json 里的 node --test。
+      - name: npm test
+        run: npm test
+
+      # dsh-go 插件检查器随 dsh-Go 安装分发，默认在
+      # $DSH_HOME/skills/dsh-go-plugin/kit（DSH_HOME 默认 ~/.dsh），
+      # GitHub 托管 runner 上通常没有。找不到时给出警告并跳过；
+      # 仓库变量 ZHIYE_KIT 可指向 kit 目录，ZHIYE_KIT_REQUIRED=1 让缺失直接失败
+      # （装有 dsh-Go 的自托管 runner 建议两个都设）。
+      - name: dsh-go 插件检查器
+        env:
+          ZHIYE_KIT: ${{ vars.ZHIYE_KIT }}
+          ZHIYE_KIT_REQUIRED: ${{ vars.ZHIYE_KIT_REQUIRED }}
+        run: |
+          set -euo pipefail
+          kit="${ZHIYE_KIT:-${DSH_HOME:-$HOME/.dsh}/skills/dsh-go-plugin/kit}"
+          checker="$kit/bin/check.mjs"
+          if [ ! -f "$checker" ]; then
+            if [ "${ZHIYE_KIT_REQUIRED:-0}" = "1" ]; then
+              echo "::error::找不到 dsh-go 检查器：$checker"
+              exit 1
+            fi
+            echo "::warning::找不到 dsh-go 检查器（$checker），本次跳过原生界面检查。"
+            exit 0
+          fi
+          flags=(--lang zh)
+          # 检查器的 --load 依赖 node:module 的 registerHooks（Node 22.15 起）。
+          # 旧 Node 上退化为只查清单与包结构，并明确告警，不冒充完整检查。
+          if node -e "import('node:module').then(m=>{process.exit(typeof m.registerHooks==='function'?0:1)})"; then
+            flags=(--load "${flags[@]}")
+          else
+            echo "::warning::$(node --version) 没有 module.registerHooks，检查器无法加载宿主半侧；本次只做清单与包结构检查。"
+          fi
+          node "$checker" . "${flags[@]}"
