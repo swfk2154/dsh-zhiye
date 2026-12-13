@@ -21,6 +21,7 @@
     "eval",
     "cordis.patch.yml",
     "README.md",
+    "README.en.md",
     "DESIGN.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
