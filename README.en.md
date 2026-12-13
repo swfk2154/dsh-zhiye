@@ -6,7 +6,7 @@ A local memory plugin for DSH. It keeps facts, preferences and agreements worth 
 
 Current version: **2.0.0-rc.2 (pre-release, not packaged yet)**. Built for a trusted personal host: data is stored in plaintext on that host; there is no multi-user isolation and no encryption; nothing goes over the network except sync you start explicitly.
 
-> **Status**: pre-release, mainly for personal use. The Web panel and the dsh-Go phone panel have both run in real environments (see the screenshots below); DSH 0.3 hardware and long-running concurrency are still unverified (see Known limitations).
+> **Status**: pre-release, mainly for personal use. Verified on a DSH `0.3.0-rc.1` host (Node 24.22.1): both the Web panel and the dsh-Go phone panel run for real (see the screenshots below). Long-running concurrency has not been stress-tested (see Known limitations).
 
 Zhiye's prompt-injection stance: **by default the always-present context carries only a gist index of memories and a one-line hint, not the full memory text**. Details are fetched only when a cue matches or the model calls `zhiye read`. The one exception is `pinInject` (off by default): when enabled, pinned entries' full text is injected as a separate block every turn.
 
@@ -168,7 +168,7 @@ Environment variables:
 ## Known limitations
 
 - **Not packaged yet**: `package.json` says `2.0.0-rc.2`, and the repo ships source only, no `.tgz`. Run `npm pack` yourself if you need an archive.
-- **DSH 0.3 hardware is unverified.** 0.2.x and 0.3.x are declared; 0.2.2-rc.5 has run on a server, and the 0.3 CLI needs Node 24.22.3+. Long-running concurrency has not been stress-tested.
+- **Version matrix**: the host range declared covers 0.2.x and 0.3.x. The combination actually exercised is host `0.3.0-rc.1` (Node 24.22.1) with CLI `0.2.2-rc.5`; other combinations — notably a 0.2.x host — have not been verified one by one. Long-running concurrency has not been stress-tested.
 - The phone panel has **no graph and no sync**, and no governance / skills / todos / prompt templates; those live on the Web side or over HTTP only. The "AI 自主入库" button does nothing on the phone — only capture and auto-recall are switchable there.
 - When the remote host has no dsh-Go bridge, the phone shows no native panel and can only "open in the Web UI"; the native panel exists only on the phone's own engine.
 - `journal`, `index`, `pinInject` and `governance` have no UI on either end; use the HTTP `settings` action. `journal.prune()` has neither an HTTP action nor a UI.
@@ -185,7 +185,7 @@ Environment variables:
 - Phone panel: add graph, sync, and more settings.
 - Add Web / phone UI for the extension modules, keeping governance record-only by default.
 - A sync CLI and clearer remote-deployment notes.
-- DSH 0.3 verification and long-running concurrency testing.
+- Long-running concurrency testing and multi-host deployment verification.
 
 Explicitly not planned: injecting all memories every turn; cloud sync; real-time multi-device sync.
 
