@@ -12,25 +12,42 @@ DSH 的本地记忆插件：把值得长期保留的事实、偏好、约定记�
 
 ## 界面
 
-**Web**：设置 → 知页记忆，或会话页签「知页」。顶部是库与分支，接着是「全部／待确认／已确认／已归档」四个计数、检索框、自动采集与自动召回开关、Markdown 导入导出，以及带核实状态和事实键的条目列表。
+### Web（DSH 网页／桌面）
+
+入口有两个：**设置 → 知页记忆**，或会话页签「知页」。
 
 <p align="center">
-  <img src="docs/screenshots/web-settings-memories.jpg" width="72%" alt="在 DSH 里打开 设置 → 知页记忆">
+  <img src="docs/screenshots/web-settings-memories.jpg" width="100%" alt="在 DSH 里打开 设置 → 知页记忆">
 </p>
 
-> 截图是 DSH 桌面应用里的完整路径：侧栏 → 设置 → 知页记忆，右侧即知页面板本身（四个计数、检索、自动开关、Markdown 导入导出、条目列表）。面板外那层窗口、侧栏与底部输入框属于 DSH，不属于知页。
+面板从上到下依次是：
 
-**dsh-Go 手机 App**：插件页签「知页记忆」。上半部分是六格入口（记忆、对话日志、关联图、整理、体检、同步），下半部分是轨道统计、检索与条目列表；库路径按手机本机引擎显示。
+1. **库与分支**——当前库路径、「切换项目」、「分支 · 未标记」标记。
+2. **四个计数**——全部／待确认／已确认／已归档，点任意一个切换筛选。
+3. **检索**——按正文、事实键、标签、来源搜索；「更多筛选」里收着轨道、核实状态、时间范围。
+4. **自动采集与自动召回**——两个折叠开关，对应 `capture` 与 `autoRecall`。
+5. **Markdown 导入与导出**——整库进出，便于迁移与备份。
+6. **条目列表**——每条带轨道、分支、核实状态与时间，事实键显示在正文上方。
+
+> 截图里那层窗口、侧栏与底部输入框属于 DSH；只有右侧深色面板是知页。
+
+### dsh-Go 手机 App
+
+入口是插件页签「**知页记忆**」。
 
 <p>
-  <img src="docs/screenshots/mobile-panel-menu.jpg" width="24%" alt="手机插件入口">
-  <img src="docs/screenshots/mobile-memories.jpg" width="24%" alt="手机记忆面板">
-  <img src="docs/screenshots/mobile-semantic-model.jpg" width="24%" alt="手机语义模型">
+  <img src="docs/screenshots/mobile-panel-menu.jpg" width="31%" alt="手机插件入口">
+  <img src="docs/screenshots/mobile-memories.jpg" width="31%" alt="手机记忆面板">
+  <img src="docs/screenshots/mobile-semantic-model.jpg" width="31%" alt="手机语义模型">
 </p>
 
-手机上还可以在本机 ONNX 与 Ollama 之间切换语义检索后端；切换前会先验证模型，验证不通过则保留原设置。
+1. **插件入口**——「插件」页签下那一排胶囊里的「知页记忆」，标题旁是当前库名与条目数。
+2. **记忆面板**——上半部分六格入口：记忆、对话日志、关联图、整理、体检、同步；下半部分是轨道统计、检索与「自动采集与自动召回」。
+3. **语义模型**——可选把语义检索后端在本机 ONNX 与 Ollama 之间切换；切换前先验证模型，验证不通过就保留原设置。
 
-> 截图来自实际运行的面板，库内为本人项目数据。换到自己的环境时条数、路径与分支标记都会不同。
+> 手机面板显示的库路径与条目数来自手机本机引擎，和电脑上的库是两份独立数据，不会自动同步。
+
+截图取自实际运行的面板，库内为本人项目数据；换到自己的环境时条数、路径与分支标记都会不同。
 
 ## 功能
 
@@ -208,23 +225,42 @@ Zhiye's prompt-injection stance: **by default the always-present context carries
 
 ## Screenshots
 
-**Web**: Settings → 知页记忆, or the "知页" conversation tab. The library and branch sit at the top, followed by the all / pending / confirmed / archived counters, the search box, the capture and auto-recall switches, Markdown import/export, and the entry list with verification status and fact keys.
+### Web (DSH web / desktop)
+
+There are two entry points: **Settings → 知页记忆**, or the "知页" conversation tab.
 
 <p align="center">
-  <img src="docs/screenshots/web-settings-memories.jpg" width="72%" alt="Opening 设置 → 知页记忆 inside DSH">
+  <img src="docs/screenshots/web-settings-memories.jpg" width="100%" alt="Opening 设置 → 知页记忆 inside DSH">
 </p>
 
-**dsh-Go phone app**: the "知页记忆" plugin tab. The top half holds six entries (memories, journal, graph, consolidation, doctor, sync); below are the track counters, search box and entry list. The library path comes from the phone's own engine.
+The panel reads top to bottom:
+
+1. **Library and branch** — current library path, project switcher, and a branch marker.
+2. **Four counters** — all / pending / confirmed / archived; click one to filter.
+3. **Search** — across body text, fact keys, tags and source; track, verification state and time range live under "more filters".
+4. **Capture and auto-recall** — the two collapsed switches bound to `capture` and `autoRecall`.
+5. **Markdown import / export** — whole-library round trip for migration and backup.
+6. **Entry list** — each row carries track, branch, verification state and timestamp, with the fact key above the body.
+
+> The window chrome, sidebar and composer in the screenshot belong to DSH; only the dark panel on the right is Zhiye.
+
+### dsh-Go phone app
+
+The entry point is the "**知页记忆**" plugin tab.
 
 <p>
-  <img src="docs/screenshots/mobile-panel-menu.jpg" width="24%" alt="Phone plugin entry">
-  <img src="docs/screenshots/mobile-memories.jpg" width="24%" alt="Phone memory panel">
-  <img src="docs/screenshots/mobile-semantic-model.jpg" width="24%" alt="Phone semantic model">
+  <img src="docs/screenshots/mobile-panel-menu.jpg" width="31%" alt="Phone plugin entry">
+  <img src="docs/screenshots/mobile-memories.jpg" width="31%" alt="Phone memory panel">
+  <img src="docs/screenshots/mobile-semantic-model.jpg" width="31%" alt="Phone semantic model">
 </p>
 
-On the phone you can switch the semantic backend between local ONNX and Ollama; the model is verified before switching, and a failed check keeps the previous setting.
+1. **Plugin entry** — "知页记忆" among the capsules on the plugin tab, with the library name and entry count beside the title.
+2. **Memory panel** — six entries on top (memories, journal, graph, consolidation, doctor, sync); track counters, search and the capture / auto-recall switch below.
+3. **Semantic model** — optionally switch the semantic backend between local ONNX and Ollama; the model is verified before switching, and a failed check keeps the previous setting.
 
-> Screenshots come from a running panel holding the author's own project data. Counts, paths and branch markers differ in your environment.
+> The library path and entry count shown on the phone come from the phone's own engine. It is a separate library from the desktop one; nothing syncs automatically.
+
+Screenshots come from a running panel holding the author's own project data; counts, paths and branch markers differ in your environment.
 
 ## Features
 
