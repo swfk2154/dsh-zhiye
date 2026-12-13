@@ -15,8 +15,10 @@ DSH 的本地记忆插件：把值得长期保留的事实、偏好、约定记�
 **Web**：设置 → 知页记忆，或会话页签「知页」。顶部是库与分支，接着是「全部／待确认／已确认／已归档」四个计数、检索框、自动采集与自动召回开关、Markdown 导入导出，以及带核实状态和事实键的条目列表。
 
 <p align="center">
-  <img src="docs/screenshots/web-settings-memories.png" width="72%" alt="Web 设置 → 知页记忆">
+  <img src="docs/screenshots/web-settings-memories.jpg" width="72%" alt="在 DSH 里打开 设置 → 知页记忆">
 </p>
+
+> 截图是 DSH 桌面应用里的完整路径：侧栏 → 设置 → 知页记忆，右侧即知页面板本身（四个计数、检索、自动开关、Markdown 导入导出、条目列表）。面板外那层窗口、侧栏与底部输入框属于 DSH，不属于知页。
 
 **dsh-Go 手机 App**：插件页签「知页记忆」。上半部分是六格入口（记忆、对话日志、关联图、整理、体检、同步），下半部分是轨道统计、检索与条目列表；库路径按手机本机引擎显示。
 
@@ -209,7 +211,7 @@ Zhiye's prompt-injection stance: **by default the always-present context carries
 **Web**: Settings → 知页记忆, or the "知页" conversation tab. The library and branch sit at the top, followed by the all / pending / confirmed / archived counters, the search box, the capture and auto-recall switches, Markdown import/export, and the entry list with verification status and fact keys.
 
 <p align="center">
-  <img src="docs/screenshots/web-settings-memories.png" width="72%" alt="Web settings → 知页记忆">
+  <img src="docs/screenshots/web-settings-memories.jpg" width="72%" alt="Opening 设置 → 知页记忆 inside DSH">
 </p>
 
 **dsh-Go phone app**: the "知页记忆" plugin tab. The top half holds six entries (memories, journal, graph, consolidation, doctor, sync); below are the track counters, search box and entry list. The library path comes from the phone's own engine.
