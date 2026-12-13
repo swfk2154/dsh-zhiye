@@ -4,11 +4,23 @@
 
 DSH 的本地记忆插件：把值得长期保留的事实、偏好、约定记下来，换会话、换项目、换设备（同一台主机上的 Web 与手机）都能接着用。纯 Node 内置模块，零第三方依赖，无构建。
 
-当前版本 **2.0.0-rc.1（预发行，尚未打包发布）**。面向可信的个人主机：数据明文存放在本机，不提供多用户隔离、加密存储；除显式发起的同步外不联网。
+当前版本 **2.0.0-rc.2（预发行，尚未打包发布）**。面向可信的个人主机：数据明文存放在本机，不提供多用户隔离、加密存储；除显式发起的同步外不联网。
+
+> **状态**：预发行，个人自用为主。测试在 `os.tmpdir()` 临时库与模拟宿主上跑过；真实浏览器与手机 App 的验收、DSH 0.3 实机验收尚未完成（见「已知限制」）。
 
 知页的提示注入取向是：**默认情况下每轮上下文里常驻的只有记忆摘要索引和一句话提示，不是记忆全文**；正文只在被线索唤起或模型调用 `zhiye read` 时取回。显式打开 `pinInject` 是唯一例外：置顶条目的正文会作为独立块每轮注入（默认关闭）。
 
 ## 功能
+
+- **面板截图**：会话页签「知页」一处管理记忆库、对话日志、关联图、整理、体检与同步。
+
+  | 记忆库 | 对话日志 |
+  |---|---|
+  | ![记忆库](docs/screenshots/panel-memories.png) | ![对话日志](docs/screenshots/panel-journal.png) |
+  | **体检** | **整理** |
+  | ![体检](docs/screenshots/panel-doctor.png) | ![整理](docs/screenshots/panel-consolidate.png) |
+
+  > 截图将在 Web 面板做一次真机验收后补入 `docs/screenshots/`；此处保留占位，避免用示意图冒充实机效果。
 
 - **记忆库**：五条轨道（项目／每日／会话／全局／用户）、事实键（同范围同键只允许一个已确认值，冲突要人核对后替换）、标签、有效期、Git 分支限定、置顶、最近 12 个变更前版本、核实状态（`verified`／`basis`／`checked`，只能由人标记）。
 - **线索召回**：平时提示里只有每条记忆的一行摘要（常驻索引，最多 25 行／1200 字符）；本轮消息里出现线索（端口、显卡、某个约定）时才把相关摘要或正文带进来，并说明为什么命中；被唤起的记忆记 `hits`／`lastSeen`，越用越容易再被想起。没有线索就不召回，也不猜。默认不注入全文；只有显式打开 `pinInject` 时，置顶条目的正文才会每轮注入（见「配置项」）。
@@ -50,17 +62,17 @@ dsh plugin --profile web add /path/to/dsh-zhiye
 **方式二：从发行包安装到独立目录，再让 DSH 链接它**
 
 ```sh
-P="${DSH_HOME:-$HOME/.dsh}/dsh-go/plugins/zhiye-2.0.0-rc.1"
-npm install --prefix "$P" --offline --ignore-scripts --no-audit --no-fund ./dsh-zhiye-2.0.0-rc.1.tgz
+P="${DSH_HOME:-$HOME/.dsh}/dsh-go/plugins/zhiye-2.0.0-rc.2"
+npm install --prefix "$P" --offline --ignore-scripts --no-audit --no-fund ./dsh-zhiye-2.0.0-rc.2.tgz
 dsh plugin --profile web add "$P/node_modules/dsh-zhiye"
 ```
 
 两种方式二选一，保留源目录。不要手工重复插入 Cordis 配置。装完按宿主要求重启引擎并刷新页面。
 
-- 2.0.0-rc.1 还没有发行包：仓库里现有的 `dsh-zhiye-*.tgz` 到 1.0.0-rc.10 为止。需要时用 `npm pack` 自行生成。
+- 2.0.0-rc.2 还没有发行包：仓库只发源码，不附 `.tgz`。需要时在本目录执行 `npm pack` 自行生成。
 - 卸载：`dsh plugin --profile web remove dsh-zhiye`。只移除插件，不删除记忆库。
 - 从 0.1.0 或 1.0.0-rc.x 升级不需要搬数据；步骤与注意事项见 [docs/migration.md](docs/migration.md)。
-- 维护者笔记里的版本情况：声明支持 DSH 0.2.x 与 0.3.x；0.2.2-rc.5 在服务器上实装过；0.3 的 CLI 需要 Node 24.22.3 以上，**0.3 实机尚未验收**。
+- 版本情况：声明支持 DSH 0.2.x 与 0.3.x；0.2.2-rc.5 在服务器上实装过；0.3 的 CLI 需要 Node 24.22.3 以上，**0.3 实机尚未验收**。
 
 ### 可选：本机语义检索
 
@@ -124,7 +136,7 @@ dsh plugin --profile web add "$P/node_modules/dsh-zhiye"
 
 ## 已知限制
 
-- 2.0.0-rc.1 是预发行：尚未打包发布，也**没有在真实浏览器、手机 App 上验收**；测试用的是临时库和模拟宿主。
+- 2.0.0-rc.2 是预发行：尚未打包发布，也**没有在真实浏览器、手机 App 上验收**；测试用的是临时库和模拟宿主。
 - 手机面板：没有关联图与同步，也没有治理／经验技能／待办／提示词模板；「AI 自主入库」按钮不生效。
 - 远程主机没有 dsh-Go 桥接时，手机不显示原生面板，只能「在网页版打开」；原生面板只在手机本机引擎上出现。
 - `journal`、`index`、`pinInject`、`governance` 没有界面入口；日志裁剪 `journal.prune()` 也没有接口或界面入口。
@@ -176,11 +188,23 @@ node lib/backup.js backup ./my-backup.json
 
 A local memory plugin for DSH. It keeps facts, preferences and agreements worth remembering, so a new session, a new project, or another device (Web and phone on the same host) can pick up where you left off. Node built-ins only, zero third-party dependencies, no build step.
 
-Current version: **2.0.0-rc.1 (pre-release, not packaged yet)**. Built for a trusted personal host: data is stored in plaintext on that host; there is no multi-user isolation and no encryption; nothing goes over the network except sync you start explicitly.
+Current version: **2.0.0-rc.2 (pre-release, not packaged yet)**. Built for a trusted personal host: data is stored in plaintext on that host; there is no multi-user isolation and no encryption; nothing goes over the network except sync you start explicitly.
+
+> **Status**: pre-release, mainly for personal use. Tests run against temporary libraries under `os.tmpdir()` and a simulated host; acceptance on a real browser and phone App, and on DSH 0.3 hardware, is still open (see Known limitations).
 
 Zhiye's prompt-injection stance: **by default the always-present context carries only a gist index of memories and a one-line hint, not the full memory text**. Details are fetched only when a cue matches or the model calls `zhiye read`. The one exception is `pinInject` (off by default): when enabled, pinned entries' full text is injected as a separate block every turn.
 
 ## Features
+
+- **Panel screenshots**: one "知页" conversation tab manages the memory store, journal, graph, consolidation, doctor and sync.
+
+  | Memories | Journal |
+  |---|---|
+  | ![Memories](docs/screenshots/panel-memories.png) | ![Journal](docs/screenshots/panel-journal.png) |
+  | **Doctor** | **Consolidation** |
+  | ![Doctor](docs/screenshots/panel-doctor.png) | ![Consolidation](docs/screenshots/panel-consolidate.png) |
+
+  > Screenshots land in `docs/screenshots/` after one acceptance run on the real Web panel; the slots are reserved now so no mock-up is passed off as the real UI.
 
 - **Memory store**: five tracks (project / daily / session / global / user), fact keys (one confirmed value per key per scope; conflicts need a human decision before the old value is replaced), tags, expiry, Git-branch scoping, pinning, the last 12 pre-change versions, and verification status (`verified` / `basis` / `checked`, which only a human can set).
 - **Cue-based recall**: the prompt normally carries one gist line per memory (the resident index, at most 25 lines / 1200 characters). Details are pulled in only when the current message offers a cue (a port, a GPU, an agreement), together with the reason it matched; recalled memories record `hits` / `lastSeen` and get easier to surface over time. No cue, no recall — it does not guess. Full text is not injected by default; only `pinInject` (see Configuration) makes pinned entries' full text appear every turn.
@@ -222,14 +246,14 @@ dsh plugin --profile web add /path/to/dsh-zhiye
 **Option 2: install a release tarball into its own directory, then link it**
 
 ```sh
-P="${DSH_HOME:-$HOME/.dsh}/dsh-go/plugins/zhiye-2.0.0-rc.1"
-npm install --prefix "$P" --offline --ignore-scripts --no-audit --no-fund ./dsh-zhiye-2.0.0-rc.1.tgz
+P="${DSH_HOME:-$HOME/.dsh}/dsh-go/plugins/zhiye-2.0.0-rc.2"
+npm install --prefix "$P" --offline --ignore-scripts --no-audit --no-fund ./dsh-zhiye-2.0.0-rc.2.tgz
 dsh plugin --profile web add "$P/node_modules/dsh-zhiye"
 ```
 
 Pick one. Keep the source directory. Do not hand-edit Cordis configuration. Restart the engine as the host requires and refresh the page.
 
-- There is no 2.0.0-rc.1 tarball yet: the `dsh-zhiye-*.tgz` files in the repo stop at 1.0.0-rc.10. Use `npm pack` to build one.
+- There is no 2.0.0-rc.2 tarball yet: the repo ships source only, no `.tgz`. Run `npm pack` in this directory to build one.
 - Uninstall: `dsh plugin --profile web remove dsh-zhiye`. Removes the plugin, not the library.
 - Upgrading from 0.1.0 or 1.0.0-rc.x needs no data move; see [docs/migration.md](docs/migration.md).
 - Maintainer notes on versions: DSH 0.2.x and 0.3.x are declared; 0.2.2-rc.5 has been run on a server; the 0.3 CLI needs Node 24.22.3+, and **0.3 has not been verified on real hardware**.
@@ -296,7 +320,7 @@ Environment variables:
 
 ## Known limitations
 
-- 2.0.0-rc.1 is a pre-release: not packaged, and **not verified on a real browser or phone App**; tests use temporary libraries and a simulated host.
+- 2.0.0-rc.2 is a pre-release: not packaged, and **not verified on a real browser or phone App**; tests use temporary libraries and a simulated host.
 - Phone panel: no graph, no sync, and no governance / skills / todos / prompt templates; the "AI 自主入库" button does not work.
 - When the remote host has no dsh-Go bridge, the phone shows no native panel and can only "open in the Web UI"; the native panel exists only on the phone's own engine.
 - `journal`, `index`, `pinInject` and `governance` have no UI; `journal.prune()` has no HTTP or UI entry point.
