@@ -17,7 +17,7 @@ DSH 的本地记忆插件：把值得长期保留的事实、偏好、约定记�
 入口有两个：**设置 → 知页记忆**，或会话页签「知页」。
 
 <p align="center">
-  <img src="docs/screenshots/web-settings-memories.jpg" width="100%" alt="在 DSH 里打开 设置 → 知页记忆">
+  <img src="docs/screenshots/web-settings-zh.jpg" width="100%" alt="在 DSH 里打开 设置 → 知页记忆">
 </p>
 
 面板从上到下依次是：
@@ -36,9 +36,9 @@ DSH 的本地记忆插件：把值得长期保留的事实、偏好、约定记�
 入口是插件页签「**知页记忆**」。
 
 <p>
-  <img src="docs/screenshots/mobile-panel-menu.jpg" width="31%" alt="手机插件入口">
-  <img src="docs/screenshots/mobile-memories.jpg" width="31%" alt="手机记忆面板">
-  <img src="docs/screenshots/mobile-semantic-model.jpg" width="31%" alt="手机语义模型">
+  <img src="docs/screenshots/mobile-plugin-menu-zh.jpg" width="31%" alt="手机插件入口">
+  <img src="docs/screenshots/mobile-panel-zh.jpg" width="31%" alt="手机记忆面板">
+  <img src="docs/screenshots/mobile-semantic-model-zh.jpg" width="31%" alt="手机语义模型">
 </p>
 
 1. **插件入口**——「插件」页签下那一排胶囊里的「知页记忆」，标题旁是当前库名与条目数。
@@ -230,7 +230,7 @@ Zhiye's prompt-injection stance: **by default the always-present context carries
 There are two entry points: **Settings → 知页记忆**, or the "知页" conversation tab.
 
 <p align="center">
-  <img src="docs/screenshots/web-settings-memories.jpg" width="100%" alt="Opening 设置 → 知页记忆 inside DSH">
+  <img src="docs/screenshots/web-settings-en.jpg" width="100%" alt="Opening Settings → Zhiye memory inside DSH">
 </p>
 
 The panel reads top to bottom:
@@ -249,9 +249,9 @@ The panel reads top to bottom:
 The entry point is the "**知页记忆**" plugin tab.
 
 <p>
-  <img src="docs/screenshots/mobile-panel-menu.jpg" width="31%" alt="Phone plugin entry">
-  <img src="docs/screenshots/mobile-memories.jpg" width="31%" alt="Phone memory panel">
-  <img src="docs/screenshots/mobile-semantic-model.jpg" width="31%" alt="Phone semantic model">
+  <img src="docs/screenshots/mobile-plugin-menu-en.jpg" width="31%" alt="Phone plugin entry (English UI not captured; Chinese labels shown)">
+  <img src="docs/screenshots/mobile-panel-en.jpg" width="31%" alt="Phone memory panel">
+  <img src="docs/screenshots/mobile-semantic-model-en.jpg" width="31%" alt="Phone semantic model">
 </p>
 
 1. **Plugin entry** — "知页记忆" among the capsules on the plugin tab, with the library name and entry count beside the title.
