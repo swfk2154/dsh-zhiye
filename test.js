@@ -108,10 +108,9 @@ test('official Web module registers the conversation tab',async()=>{
     await import('./lib/client.js')
     module.apply({effect:f=>f(),slots:{inject:(_,f)=>f(),register:(spec,render)=>{tabs.set(spec.name,{spec,render})}}})
     const tab=tabs.get('conversation.view')
-    // lib/client.js 的 WEB_SETTINGS_ENABLED=true 时，Web 设置项应注册（手机侧另有原生面板）。
-    // 若再次关闭该开关，需同步把下面两项断言改回 undefined。
-    assert.equal(tabs.get('settings.section').spec.name,'settings.section')
-    assert.ok(tabs.get('settings.section.icon'))
+    // Web 设置项默认关闭（lib/client.js 的 WEB_SETTINGS_ENABLED = false），设置页不再出现「知页记忆」。
+    assert.equal(tabs.get('settings.section'),undefined)
+    assert.equal(tabs.get('settings.section.icon'),undefined)
     assert.equal(tab.spec.name,'conversation.view')
     assert.equal(tab.render({sessionId:'test'}).props.sessionId,'test')
   } finally {delete globalThis.window}
