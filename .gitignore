@@ -7,6 +7,9 @@ node_modules/
 *.backup.json
 my-backup.json
 restored-zhiye/
+*.bak
+*.bak-*
+_backups/
 
 # 运行期产物：写入临时文件、进程锁、恢复暂存目录、手机表单调试记录
 *.tmp
