@@ -1,6 +1,6 @@
 {
   "name": "dsh-zhiye",
-  "version": "2.0.0-rc.2",
+  "version": "2.1.0-rc.1",
   "description": "知页 · DSH 项目记忆与事实审核",
   "type": "module",
   "main": "lib/index.js",
@@ -44,10 +44,11 @@
     "hybrid.test.js",
     "followup.test.js",
     "models.test.js",
-    "providers.test.js"
+    "providers.test.js",
+    "evolution.test.js"
   ],
   "scripts": {
-    "test": "node --test test.js upgrade.test.js disk.test.js web.test.js phone.test.js journal.test.js graph.test.js doctor.test.js consolidate.test.js sync.test.js governance.test.js growth.test.js eval.test.js hybrid.test.js followup.test.js models.test.js providers.test.js",
+    "test": "node --test test.js upgrade.test.js disk.test.js web.test.js phone.test.js journal.test.js graph.test.js doctor.test.js consolidate.test.js sync.test.js governance.test.js growth.test.js eval.test.js hybrid.test.js followup.test.js models.test.js providers.test.js evolution.test.js",
     "eval": "node eval/run.js",
     "models": "node lib/models.js"
   },

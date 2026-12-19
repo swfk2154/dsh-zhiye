@@ -135,6 +135,28 @@
 
 `lib/sync.js` 的 `pull()`／`push()` 是库函数：只接受 https，发送 `X-Zhiye-Token`。仓库里没有同步命令行。同步是手动拉取／推送，只合并不删除；没有云同步，也没有多设备实时同步。
 
+
+### 2.x 自进化动作（2.1 新增）
+
+读：
+
+| 动作 | 参数 | 返回 |
+|---|---|---|
+| `lesson-list` | `state`（active／archived，默认 active）、`limit`（默认 50，上限 200） | `{ lessons: [{ id, symptom, cause, fix, rule, cues, tags, project, scope, verified, state, hits, uses, … }] }` |
+| `reflection-list` | `limit`（默认 20，上限 100） | `{ reflections: [{ id, t, session, topic, summary, improvement, confidence }] }` |
+| `review-status` | 按会话寻址，或用 `sessionId: "local"` | `{ due, sinceReview, turns, interval, lastReview, pendingErrors, corrections }` |
+| `evolve-status` | 无 | `{ lessons: stats, skills: stats, reflections: [...5], suggestions: [{ id, rule, uses }] }` |
+
+写：
+
+| 动作 | 参数 | 返回 |
+|---|---|---|
+| `lesson-save` | `lesson: { symptom, cause?, fix?, rule?, cues?, tags?, scope?, project? }`（缺省 `project` 取当前会话项目；`scope: "global"` 时项目清空） | `{ ok, lesson }` |
+| `lesson-verify` | `id` | `{ ok, lesson }`（`verified: "verified"`） |
+| `lesson-archive` / `lesson-restore` | `id` | `{ ok, lesson }` |
+| `lesson-remove` | `id`（需先归档） | `{ ok, removed }` |
+| `evolve-promote` | `id`（教训 id；把修法拆成步骤、规则作标题固化成经验做法） | `{ ok, message, skill? }` |
+
 ## 3. 模型工具 `zhiye`
 
 模型只能调用一个工具，七个动作。提示块里的记忆索引默认只有摘要，正文需要 `read` 按 id 取；打开 `pinInject` 后只有置顶条目的正文会作为独立块注入。工具不会把整库返回。

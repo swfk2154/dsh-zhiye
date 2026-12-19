@@ -4,7 +4,7 @@
 
 A local memory plugin for DSH. It keeps facts, preferences and agreements worth remembering, so a new session, a new project, or another device (Web and phone on the same host) can pick up where you left off. Node built-ins only, zero third-party dependencies, no build step.
 
-Current version: **2.0.0-rc.2 (pre-release, not packaged yet)**. Built for a trusted personal host: data is stored in plaintext on that host; there is no multi-user isolation and no encryption; nothing goes over the network except sync you start explicitly.
+Current version: **2.1.0-rc.1 (pre-release, not packaged yet)**. Built for a trusted personal host: data is stored in plaintext on that host; there is no multi-user isolation and no encryption; nothing goes over the network except sync you start explicitly.
 
 > **Status**: pre-release, mainly for personal use. Verified on a DSH `0.3.0-rc.1` host (Node 24.22.1): both the Web panel and the dsh-Go phone panel run for real (see the screenshots below). Long-running concurrency has not been stress-tested (see Known limitations).
 
@@ -63,6 +63,16 @@ Screenshots come from a running panel holding the author's own project data; cou
 - **Sync**: manually pull / push memories and journals with another host; the browser does not make a cross-origin request — the local server relays the https request. Merge-only, never deletes, off by default. No cloud sync and no real-time multi-device sync.
 - **Model tool `zhiye`**: `search`, `read`, `propose`, `journal`, `doctor`, `skill`, `todo`. The model can propose, query, and record practices / todos; it cannot approve or delete memories.
 - **Extension modules** (wired into the model tool and HTTP API, **no Web / phone UI**): governance (owner / admin / member / guest roles, explicit grants, HMAC-SHA256 hash-chain audit ledger), experience skills, intents/todos, prompt templates. Governance only records by default; `governance=true` enforces roles.
+
+
+## Self-evolving memory (2.1)
+
+- **Auto capture**: assistant sentences carrying conclusion/decision/rule/path/port/version signals are proposed as memories (max 2 per turn, 12 per session, skipping code blocks, questions and sensitive text; `autoDigest` defaults on).
+- **Past conversation recall**: cues in the current message pull related fragments from the journal into a prompt block (excluding the current session); use `zhiye journal <keyword>` for full text.
+- **Lessons**: `zhiye lesson learn` stores symptom/cause/fix/rule (project or global scope); lessons match by cues, accumulate uses, can be verified, and promoted into skills via `zhiye evolve promote`.
+- **Self review**: every 6 real user turns a sticky due hint asks the model to check lessons and submit a reflection (`zhiye review complete`); failed tool calls and user corrections are captured automatically as review leads.
+- **Self model**: the first turn injects a short summary of verified user/global facts, verified lessons, skills and the latest reflection.
+- Mobile panel adds read-only **Lessons** and **Self review** entries; HTTP adds lesson/reflection/review/evolve actions. Data lives in `$DSH_HOME/zhiye/lessons.json` and `review.json`.
 
 ## Architecture
 

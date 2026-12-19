@@ -255,3 +255,12 @@ HTTP 写动作成功后调用 `governed(cwd, sessionId, action, track, row)`：`
 - 可信分层与线索召回的取舍，见 [DESIGN.md](../DESIGN.md)。
 - 每轮全量注入不采用，这是知页的核心分歧。
 - 扩展模块在设计里是「默认关闭、按需开启」。`lib/governance.js`、`lib/skills.js`、`lib/todo.js`、`lib/prompts.js` 已接入 `index.js` 的模型工具与 HTTP 接口，但还没有 Web／手机界面；构造与只读调用不碰磁盘，只有显式调用才读写各自的文件。治理模块不做认证，身份由调用方自报；默认只记录，`governance=true` 时也只对 HTTP 写动作强制。
+
+## 2.1 增量：自进化（lessons / review / growth）
+
+- `lib/lessons.js`：`$DSH_HOME/zhiye/lessons.json`，跨会话经验教训（症状／原因／修法／规则／线索／项目或全局作用域／核实状态／使用次数），同症状再学是强化，内容变化升版本并退回未核实。`match` 按线索唤起，`use` 记使用，`verify`／`archive`／`restore`／`remove`，`suggestPromotions` 给出反复命中且已核实的可固化项。
+- `lib/review.js`：`$DSH_HOME/zhiye/review.json`，每个会话 `turns`／`sinceReview`／`pendingErrors`／`corrections`／`lastReview`，以及最近 200 条反思。`attachReview` 监听 `session/event`（只认主会话）：真实用户消息计数，`tool/result` 的 `isError` 记工具失败，用户纠正文本记纠正。`due` 由 `sinceReview >= interval`（默认 6）决定，粘住到 `complete` 为止。
+- `lib/growth.js`：纯函数提示块。`lessonBlock`／`skillBlock`／`journalBlock`／`todoBlock`／`reviewCue`／`selfCue` 各自带字符预算与「仅作背景参考」声明；`growthText` 组装本轮块，`autoRecall` 关闭时不召回教训／做法／日志／待办但保留自审提示；`promoteLesson` 把教训固化为做法。
+- `lib/journal.js` 新增 `recall(cwd, query, {excludeSession, limit})`：按线索找历史片段，排除当前会话，只扫最近 2400 条消息，至少两个线索或一个硬词才命中。
+- `lib/capture.js` 新增 `digest(text)`：从助手回复抽最多 2 条带标志的短句写入「助手回复 · 自动摘要」（每会话上限 12 条）；`autoDigest` 默认开。`textOf` 同时认 `data` 与 `data.message` 两种消息形状。
+- 主入口：记忆工具 `zhiye` 新增 `lesson`／`review`／`evolve` 动作；系统提示在记忆上下文后追加成长块；Web 接口新增 lesson／reflection／review／evolve 系列；手机面板新增「经验教训」「自审」只读页。
